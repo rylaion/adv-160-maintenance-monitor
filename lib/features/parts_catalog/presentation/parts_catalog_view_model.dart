@@ -13,18 +13,22 @@ class PartsFilterState {
   const PartsFilterState({
     this.query = '',
     this.selectedCategory = 'All',
+    this.selectedPriority = 'Serviceable',
   });
 
   final String query;
   final String selectedCategory;
+  final String selectedPriority;
 
   PartsFilterState copyWith({
     String? query,
     String? selectedCategory,
+    String? selectedPriority,
   }) {
     return PartsFilterState(
       query: query ?? this.query,
       selectedCategory: selectedCategory ?? this.selectedCategory,
+      selectedPriority: selectedPriority ?? this.selectedPriority,
     );
   }
 }
@@ -34,7 +38,8 @@ class PartsFilterNotifier extends StateNotifier<PartsFilterState> {
 
   void setQuery(String q) => state = state.copyWith(query: q);
   void setCategory(String c) => state = state.copyWith(selectedCategory: c);
-  void reset() => state = const PartsFilterState();
+  void setPriority(String p) => state = state.copyWith(selectedPriority: p);
+  void reset() => state = const PartsFilterState(selectedPriority: 'All');
 }
 
 final partsCatalogFilterProvider =
@@ -51,6 +56,7 @@ final partsCatalogItemsProvider = StreamProvider<List<PartsCatalogItem>>((ref) {
   return repo.watchParts(
     query: filter.query,
     category: filter.selectedCategory,
+    priority: filter.selectedPriority,
   );
 });
 

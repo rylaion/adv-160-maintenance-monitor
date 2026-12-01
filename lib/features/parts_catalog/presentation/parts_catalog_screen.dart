@@ -85,6 +85,37 @@ class _PartsCatalogScreenState extends ConsumerState<PartsCatalogScreen> {
             ),
           ),
 
+          // Maintenance Priority Filter Row
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              children: const [
+                ('Serviceable', 'Serviceable'),
+                ('Essential', 'Essential'),
+                ('Maintenance', 'Maintenance'),
+                ('Repair', 'Repair'),
+                ('All', 'All (incl. Fasteners)'),
+                ('Low Priority', 'Low Priority'),
+              ].map((entry) {
+                final isSelected = filter.selectedPriority == entry.$1;
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: ChoiceChip(
+                    label: Text(entry.$2),
+                    selected: isSelected,
+                    onSelected: (_) {
+                      ref
+                          .read(partsCatalogFilterProvider.notifier)
+                          .setPriority(entry.$1);
+                    },
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+          const SizedBox(height: 4),
+
           // Categories Horizontal List
           categoriesAsync.when(
             loading: () => const SizedBox(height: 48),
@@ -194,25 +225,39 @@ class _PartsCatalogScreenState extends ConsumerState<PartsCatalogScreen> {
                                           ),
                                         ),
                                         const SizedBox(height: 4),
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 6, vertical: 2),
-                                          decoration: BoxDecoration(
-                                            color: theme
-                                                .colorScheme.primaryContainer,
-                                            borderRadius:
-                                                BorderRadius.circular(4),
-                                          ),
-                                          child: Text(
-                                            item.partNumber,
-                                            style: TextStyle(
-                                              fontFamily: 'monospace',
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 12,
-                                              color: theme.colorScheme
-                                                  .onPrimaryContainer,
+                                        Wrap(
+                                          spacing: 6,
+                                          runSpacing: 4,
+                                          crossAxisAlignment:
+                                              WrapCrossAlignment.center,
+                                          children: [
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 6,
+                                                      vertical: 2),
+                                              decoration: BoxDecoration(
+                                                color: theme.colorScheme
+                                                    .primaryContainer,
+                                                borderRadius:
+                                                    BorderRadius.circular(4),
+                                              ),
+                                              child: Text(
+                                                item.partNumber,
+                                                style: TextStyle(
+                                                  fontFamily: 'monospace',
+                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 12,
+                                                  color: theme.colorScheme
+                                                      .onPrimaryContainer,
+                                                ),
+                                              ),
                                             ),
-                                          ),
+                                            _PriorityChip(
+                                              priority:
+                                                  item.maintenancePriority,
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
@@ -312,6 +357,51 @@ class _PartsCatalogScreenState extends ConsumerState<PartsCatalogScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _PriorityChip extends StatelessWidget {
+  const _PriorityChip({required this.priority});
+
+  final String priority;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final (Color bg, Color fg) = switch (priority) {
+      'Essential' => (
+          theme.colorScheme.errorContainer,
+          theme.colorScheme.onErrorContainer,
+        ),
+      'Maintenance' => (
+          theme.colorScheme.secondaryContainer,
+          theme.colorScheme.onSecondaryContainer,
+        ),
+      'Low Priority' => (
+          theme.colorScheme.surfaceContainerHighest,
+          theme.colorScheme.onSurfaceVariant,
+        ),
+      _ => (
+          theme.colorScheme.tertiaryContainer,
+          theme.colorScheme.onTertiaryContainer,
+        ),
+    };
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Text(
+        priority,
+        style: TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+          color: fg,
+        ),
       ),
     );
   }

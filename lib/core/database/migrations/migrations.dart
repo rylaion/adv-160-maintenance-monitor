@@ -4,6 +4,7 @@ import '../app_database.dart';
 import '../seed/honda_schedule_seed.dart';
 import '../seed/initial_seed.dart';
 import '../seed/honda_parts_seed.dart';
+import '../seed/honda_service_specs_seed.dart';
 
 /// Runs schema upgrades one version at a time.
 ///
@@ -228,6 +229,32 @@ Future<void> runMigrations(
   // odometer logs, custom rules, or CVT logs.
   if (from < 10 && to >= 10) {
     await HondaPartsSeed(db).forceSyncCatalogue();
+  }
+
+  // v11: integrates official Honda ADV160 Special Service Manual specifications,
+  // service limits, and tightening torque tables (`service_specifications`), and
+  // adds `maintenance_priority` classification to `parts_catalog` in place.
+  if (from < 11 && to >= 11) {
+    final specTables = await db
+        .customSelect(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='service_specifications'")
+        .get();
+    if (specTables.isEmpty) {
+      await m.createTable(db.serviceSpecifications);
+    }
+    await HondaServiceSpecsSeed(db).run();
+
+    final partsTables = await db
+        .customSelect(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='parts_catalog'")
+        .get();
+    if (partsTables.isNotEmpty) {
+      final partCols = await _columnNames(db, 'parts_catalog');
+      if (!partCols.contains('maintenance_priority')) {
+        await m.addColumn(db.partsCatalog, db.partsCatalog.maintenancePriority);
+      }
+      await HondaPartsSeed(db).syncPriorities();
+    }
   }
 }
 

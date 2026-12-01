@@ -15,6 +15,7 @@ class PartsCatalogItem {
     this.remarks,
     this.maintenanceItemId,
     this.imageAssetPath,
+    this.maintenancePriority = 'Repair',
     required this.createdAt,
     this.compatibilities = const [],
   });
@@ -32,6 +33,7 @@ class PartsCatalogItem {
   final String? remarks;
   final int? maintenanceItemId;
   final String? imageAssetPath;
+  final String maintenancePriority;
   final DateTime createdAt;
   final List<PartsCatalogCompatibilityDetail> compatibilities;
 
@@ -53,6 +55,7 @@ class PartsCatalogItem {
       remarks: row.remarks,
       maintenanceItemId: row.maintenanceItemId,
       imageAssetPath: row.imageAssetPath,
+      maintenancePriority: row.maintenancePriority,
       createdAt: DateTime.tryParse(row.createdAt) ?? DateTime.now(),
       compatibilities:
           compRows.map(PartsCatalogCompatibilityDetail.fromRow).toList(),

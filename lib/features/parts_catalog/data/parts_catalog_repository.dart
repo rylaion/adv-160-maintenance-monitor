@@ -66,15 +66,24 @@ class PartsCatalogRepository {
 
   final AppDatabase _db;
 
-  /// Watch parts catalog with optional category and search query filters.
+  /// Watch parts catalog with optional category, priority, and search query filters.
   Stream<List<PartsCatalogItem>> watchParts({
     String? query,
     String? category,
+    String? priority,
   }) {
     final q = _db.select(_db.partsCatalog);
 
     if (category != null && category.isNotEmpty && category != 'All') {
       q.where((t) => t.category.equals(category));
+    }
+
+    if (priority != null && priority.isNotEmpty && priority != 'All') {
+      if (priority == 'Serviceable') {
+        q.where((t) => t.maintenancePriority.isNotValue('Low Priority'));
+      } else {
+        q.where((t) => t.maintenancePriority.equals(priority));
+      }
     }
 
     if (query != null && query.trim().isNotEmpty) {
@@ -98,7 +107,25 @@ class PartsCatalogRepository {
       (t) => OrderingTerm.asc(t.officialName)
     ]);
 
-    return q.watch().map((rows) => rows.map(PartsCatalogItem.fromRow).toList());
+    const priorityRank = {
+      'Essential': 0,
+      'Maintenance': 1,
+      'Repair': 2,
+      'Low Priority': 3,
+    };
+
+    return q.watch().map((rows) {
+      final list = rows.map(PartsCatalogItem.fromRow).toList();
+      list.sort((a, b) {
+        final pa = priorityRank[a.maintenancePriority] ?? 2;
+        final pb = priorityRank[b.maintenancePriority] ?? 2;
+        if (pa != pb) return pa.compareTo(pb);
+        final catCmp = a.category.compareTo(b.category);
+        if (catCmp != 0) return catCmp;
+        return a.officialName.compareTo(b.officialName);
+      });
+      return list;
+    });
   }
 
   /// Get detailed part information including verified model compatibilities.

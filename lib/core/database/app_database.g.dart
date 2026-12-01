@@ -11773,6 +11773,14 @@ class $PartsCatalogTable extends PartsCatalog
   late final GeneratedColumn<String> imageAssetPath = GeneratedColumn<String>(
       'image_asset_path', aliasedName, true,
       type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _maintenancePriorityMeta =
+      const VerificationMeta('maintenancePriority');
+  @override
+  late final GeneratedColumn<String> maintenancePriority =
+      GeneratedColumn<String>('maintenance_priority', aliasedName, false,
+          type: DriftSqlType.string,
+          requiredDuringInsert: false,
+          defaultValue: const Constant('Repair'));
   static const VerificationMeta _createdAtMeta =
       const VerificationMeta('createdAt');
   @override
@@ -11794,6 +11802,7 @@ class $PartsCatalogTable extends PartsCatalog
         remarks,
         maintenanceItemId,
         imageAssetPath,
+        maintenancePriority,
         createdAt
       ];
   @override
@@ -11885,6 +11894,12 @@ class $PartsCatalogTable extends PartsCatalog
           imageAssetPath.isAcceptableOrUnknown(
               data['image_asset_path']!, _imageAssetPathMeta));
     }
+    if (data.containsKey('maintenance_priority')) {
+      context.handle(
+          _maintenancePriorityMeta,
+          maintenancePriority.isAcceptableOrUnknown(
+              data['maintenance_priority']!, _maintenancePriorityMeta));
+    }
     if (data.containsKey('created_at')) {
       context.handle(_createdAtMeta,
           createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
@@ -11927,6 +11942,8 @@ class $PartsCatalogTable extends PartsCatalog
           DriftSqlType.int, data['${effectivePrefix}maintenance_item_id']),
       imageAssetPath: attachedDatabase.typeMapping.read(
           DriftSqlType.string, data['${effectivePrefix}image_asset_path']),
+      maintenancePriority: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}maintenance_priority'])!,
       createdAt: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}created_at'])!,
     );
@@ -11952,6 +11969,7 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
   final String? remarks;
   final int? maintenanceItemId;
   final String? imageAssetPath;
+  final String maintenancePriority;
   final String createdAt;
   const PartsCatalogRow(
       {required this.id,
@@ -11967,6 +11985,7 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
       this.remarks,
       this.maintenanceItemId,
       this.imageAssetPath,
+      required this.maintenancePriority,
       required this.createdAt});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -11998,6 +12017,7 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
     if (!nullToAbsent || imageAssetPath != null) {
       map['image_asset_path'] = Variable<String>(imageAssetPath);
     }
+    map['maintenance_priority'] = Variable<String>(maintenancePriority);
     map['created_at'] = Variable<String>(createdAt);
     return map;
   }
@@ -12031,6 +12051,7 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
       imageAssetPath: imageAssetPath == null && nullToAbsent
           ? const Value.absent()
           : Value(imageAssetPath),
+      maintenancePriority: Value(maintenancePriority),
       createdAt: Value(createdAt),
     );
   }
@@ -12053,6 +12074,8 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
       remarks: serializer.fromJson<String?>(json['remarks']),
       maintenanceItemId: serializer.fromJson<int?>(json['maintenanceItemId']),
       imageAssetPath: serializer.fromJson<String?>(json['imageAssetPath']),
+      maintenancePriority:
+          serializer.fromJson<String>(json['maintenancePriority']),
       createdAt: serializer.fromJson<String>(json['createdAt']),
     );
   }
@@ -12073,6 +12096,7 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
       'remarks': serializer.toJson<String?>(remarks),
       'maintenanceItemId': serializer.toJson<int?>(maintenanceItemId),
       'imageAssetPath': serializer.toJson<String?>(imageAssetPath),
+      'maintenancePriority': serializer.toJson<String>(maintenancePriority),
       'createdAt': serializer.toJson<String>(createdAt),
     };
   }
@@ -12091,6 +12115,7 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
           Value<String?> remarks = const Value.absent(),
           Value<int?> maintenanceItemId = const Value.absent(),
           Value<String?> imageAssetPath = const Value.absent(),
+          String? maintenancePriority,
           String? createdAt}) =>
       PartsCatalogRow(
         id: id ?? this.id,
@@ -12114,6 +12139,7 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
             : this.maintenanceItemId,
         imageAssetPath:
             imageAssetPath.present ? imageAssetPath.value : this.imageAssetPath,
+        maintenancePriority: maintenancePriority ?? this.maintenancePriority,
         createdAt: createdAt ?? this.createdAt,
       );
   PartsCatalogRow copyWithCompanion(PartsCatalogCompanion data) {
@@ -12149,6 +12175,9 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
       imageAssetPath: data.imageAssetPath.present
           ? data.imageAssetPath.value
           : this.imageAssetPath,
+      maintenancePriority: data.maintenancePriority.present
+          ? data.maintenancePriority.value
+          : this.maintenancePriority,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -12169,6 +12198,7 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
           ..write('remarks: $remarks, ')
           ..write('maintenanceItemId: $maintenanceItemId, ')
           ..write('imageAssetPath: $imageAssetPath, ')
+          ..write('maintenancePriority: $maintenancePriority, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -12189,6 +12219,7 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
       remarks,
       maintenanceItemId,
       imageAssetPath,
+      maintenancePriority,
       createdAt);
   @override
   bool operator ==(Object other) =>
@@ -12207,6 +12238,7 @@ class PartsCatalogRow extends DataClass implements Insertable<PartsCatalogRow> {
           other.remarks == this.remarks &&
           other.maintenanceItemId == this.maintenanceItemId &&
           other.imageAssetPath == this.imageAssetPath &&
+          other.maintenancePriority == this.maintenancePriority &&
           other.createdAt == this.createdAt);
 }
 
@@ -12224,6 +12256,7 @@ class PartsCatalogCompanion extends UpdateCompanion<PartsCatalogRow> {
   final Value<String?> remarks;
   final Value<int?> maintenanceItemId;
   final Value<String?> imageAssetPath;
+  final Value<String> maintenancePriority;
   final Value<String> createdAt;
   const PartsCatalogCompanion({
     this.id = const Value.absent(),
@@ -12239,6 +12272,7 @@ class PartsCatalogCompanion extends UpdateCompanion<PartsCatalogRow> {
     this.remarks = const Value.absent(),
     this.maintenanceItemId = const Value.absent(),
     this.imageAssetPath = const Value.absent(),
+    this.maintenancePriority = const Value.absent(),
     this.createdAt = const Value.absent(),
   });
   PartsCatalogCompanion.insert({
@@ -12255,6 +12289,7 @@ class PartsCatalogCompanion extends UpdateCompanion<PartsCatalogRow> {
     this.remarks = const Value.absent(),
     this.maintenanceItemId = const Value.absent(),
     this.imageAssetPath = const Value.absent(),
+    this.maintenancePriority = const Value.absent(),
     required String createdAt,
   })  : partNumber = Value(partNumber),
         officialName = Value(officialName),
@@ -12275,6 +12310,7 @@ class PartsCatalogCompanion extends UpdateCompanion<PartsCatalogRow> {
     Expression<String>? remarks,
     Expression<int>? maintenanceItemId,
     Expression<String>? imageAssetPath,
+    Expression<String>? maintenancePriority,
     Expression<String>? createdAt,
   }) {
     return RawValuesInsertable({
@@ -12292,6 +12328,8 @@ class PartsCatalogCompanion extends UpdateCompanion<PartsCatalogRow> {
       if (remarks != null) 'remarks': remarks,
       if (maintenanceItemId != null) 'maintenance_item_id': maintenanceItemId,
       if (imageAssetPath != null) 'image_asset_path': imageAssetPath,
+      if (maintenancePriority != null)
+        'maintenance_priority': maintenancePriority,
       if (createdAt != null) 'created_at': createdAt,
     });
   }
@@ -12310,6 +12348,7 @@ class PartsCatalogCompanion extends UpdateCompanion<PartsCatalogRow> {
       Value<String?>? remarks,
       Value<int?>? maintenanceItemId,
       Value<String?>? imageAssetPath,
+      Value<String>? maintenancePriority,
       Value<String>? createdAt}) {
     return PartsCatalogCompanion(
       id: id ?? this.id,
@@ -12325,6 +12364,7 @@ class PartsCatalogCompanion extends UpdateCompanion<PartsCatalogRow> {
       remarks: remarks ?? this.remarks,
       maintenanceItemId: maintenanceItemId ?? this.maintenanceItemId,
       imageAssetPath: imageAssetPath ?? this.imageAssetPath,
+      maintenancePriority: maintenancePriority ?? this.maintenancePriority,
       createdAt: createdAt ?? this.createdAt,
     );
   }
@@ -12372,6 +12412,9 @@ class PartsCatalogCompanion extends UpdateCompanion<PartsCatalogRow> {
     if (imageAssetPath.present) {
       map['image_asset_path'] = Variable<String>(imageAssetPath.value);
     }
+    if (maintenancePriority.present) {
+      map['maintenance_priority'] = Variable<String>(maintenancePriority.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<String>(createdAt.value);
     }
@@ -12394,6 +12437,7 @@ class PartsCatalogCompanion extends UpdateCompanion<PartsCatalogRow> {
           ..write('remarks: $remarks, ')
           ..write('maintenanceItemId: $maintenanceItemId, ')
           ..write('imageAssetPath: $imageAssetPath, ')
+          ..write('maintenancePriority: $maintenancePriority, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -13211,6 +13255,846 @@ class PartsCatalogCompatibilityCompanion
   }
 }
 
+class $ServiceSpecificationsTable extends ServiceSpecifications
+    with TableInfo<$ServiceSpecificationsTable, ServiceSpecificationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ServiceSpecificationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _specKeyMeta =
+      const VerificationMeta('specKey');
+  @override
+  late final GeneratedColumn<String> specKey = GeneratedColumn<String>(
+      'spec_key', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 100),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'));
+  static const VerificationMeta _categoryMeta =
+      const VerificationMeta('category');
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+      'category', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 80),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _specTypeMeta =
+      const VerificationMeta('specType');
+  @override
+  late final GeneratedColumn<String> specType = GeneratedColumn<String>(
+      'spec_type', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 20),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _componentNameMeta =
+      const VerificationMeta('componentName');
+  @override
+  late final GeneratedColumn<String> componentName = GeneratedColumn<String>(
+      'component_name', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 160),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _standardValueMeta =
+      const VerificationMeta('standardValue');
+  @override
+  late final GeneratedColumn<String> standardValue = GeneratedColumn<String>(
+      'standard_value', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _serviceLimitMeta =
+      const VerificationMeta('serviceLimit');
+  @override
+  late final GeneratedColumn<String> serviceLimit = GeneratedColumn<String>(
+      'service_limit', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _torqueValueMeta =
+      const VerificationMeta('torqueValue');
+  @override
+  late final GeneratedColumn<double> torqueValue = GeneratedColumn<double>(
+      'torque_value', aliasedName, true,
+      type: DriftSqlType.double, requiredDuringInsert: false);
+  static const VerificationMeta _fastenerQtyMeta =
+      const VerificationMeta('fastenerQty');
+  @override
+  late final GeneratedColumn<int> fastenerQty = GeneratedColumn<int>(
+      'fastener_qty', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _threadDiameterMmMeta =
+      const VerificationMeta('threadDiameterMm');
+  @override
+  late final GeneratedColumn<int> threadDiameterMm = GeneratedColumn<int>(
+      'thread_diameter_mm', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+      'unit', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _remarksMeta =
+      const VerificationMeta('remarks');
+  @override
+  late final GeneratedColumn<String> remarks = GeneratedColumn<String>(
+      'remarks', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _manualSectionMeta =
+      const VerificationMeta('manualSection');
+  @override
+  late final GeneratedColumn<String> manualSection = GeneratedColumn<String>(
+      'manual_section', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 20),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _pdfPageMeta =
+      const VerificationMeta('pdfPage');
+  @override
+  late final GeneratedColumn<int> pdfPage = GeneratedColumn<int>(
+      'pdf_page', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _sourceDocumentMeta =
+      const VerificationMeta('sourceDocument');
+  @override
+  late final GeneratedColumn<String> sourceDocument = GeneratedColumn<String>(
+      'source_document', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 160),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _maintenanceItemNameMeta =
+      const VerificationMeta('maintenanceItemName');
+  @override
+  late final GeneratedColumn<String> maintenanceItemName =
+      GeneratedColumn<String>('maintenance_item_name', aliasedName, true,
+          type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        specKey,
+        category,
+        specType,
+        componentName,
+        standardValue,
+        serviceLimit,
+        torqueValue,
+        fastenerQty,
+        threadDiameterMm,
+        unit,
+        remarks,
+        manualSection,
+        pdfPage,
+        sourceDocument,
+        maintenanceItemName
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'service_specifications';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<ServiceSpecificationRow> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('spec_key')) {
+      context.handle(_specKeyMeta,
+          specKey.isAcceptableOrUnknown(data['spec_key']!, _specKeyMeta));
+    } else if (isInserting) {
+      context.missing(_specKeyMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(_categoryMeta,
+          category.isAcceptableOrUnknown(data['category']!, _categoryMeta));
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('spec_type')) {
+      context.handle(_specTypeMeta,
+          specType.isAcceptableOrUnknown(data['spec_type']!, _specTypeMeta));
+    } else if (isInserting) {
+      context.missing(_specTypeMeta);
+    }
+    if (data.containsKey('component_name')) {
+      context.handle(
+          _componentNameMeta,
+          componentName.isAcceptableOrUnknown(
+              data['component_name']!, _componentNameMeta));
+    } else if (isInserting) {
+      context.missing(_componentNameMeta);
+    }
+    if (data.containsKey('standard_value')) {
+      context.handle(
+          _standardValueMeta,
+          standardValue.isAcceptableOrUnknown(
+              data['standard_value']!, _standardValueMeta));
+    }
+    if (data.containsKey('service_limit')) {
+      context.handle(
+          _serviceLimitMeta,
+          serviceLimit.isAcceptableOrUnknown(
+              data['service_limit']!, _serviceLimitMeta));
+    }
+    if (data.containsKey('torque_value')) {
+      context.handle(
+          _torqueValueMeta,
+          torqueValue.isAcceptableOrUnknown(
+              data['torque_value']!, _torqueValueMeta));
+    }
+    if (data.containsKey('fastener_qty')) {
+      context.handle(
+          _fastenerQtyMeta,
+          fastenerQty.isAcceptableOrUnknown(
+              data['fastener_qty']!, _fastenerQtyMeta));
+    }
+    if (data.containsKey('thread_diameter_mm')) {
+      context.handle(
+          _threadDiameterMmMeta,
+          threadDiameterMm.isAcceptableOrUnknown(
+              data['thread_diameter_mm']!, _threadDiameterMmMeta));
+    }
+    if (data.containsKey('unit')) {
+      context.handle(
+          _unitMeta, unit.isAcceptableOrUnknown(data['unit']!, _unitMeta));
+    }
+    if (data.containsKey('remarks')) {
+      context.handle(_remarksMeta,
+          remarks.isAcceptableOrUnknown(data['remarks']!, _remarksMeta));
+    }
+    if (data.containsKey('manual_section')) {
+      context.handle(
+          _manualSectionMeta,
+          manualSection.isAcceptableOrUnknown(
+              data['manual_section']!, _manualSectionMeta));
+    } else if (isInserting) {
+      context.missing(_manualSectionMeta);
+    }
+    if (data.containsKey('pdf_page')) {
+      context.handle(_pdfPageMeta,
+          pdfPage.isAcceptableOrUnknown(data['pdf_page']!, _pdfPageMeta));
+    } else if (isInserting) {
+      context.missing(_pdfPageMeta);
+    }
+    if (data.containsKey('source_document')) {
+      context.handle(
+          _sourceDocumentMeta,
+          sourceDocument.isAcceptableOrUnknown(
+              data['source_document']!, _sourceDocumentMeta));
+    } else if (isInserting) {
+      context.missing(_sourceDocumentMeta);
+    }
+    if (data.containsKey('maintenance_item_name')) {
+      context.handle(
+          _maintenanceItemNameMeta,
+          maintenanceItemName.isAcceptableOrUnknown(
+              data['maintenance_item_name']!, _maintenanceItemNameMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ServiceSpecificationRow map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ServiceSpecificationRow(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      specKey: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}spec_key'])!,
+      category: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}category'])!,
+      specType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}spec_type'])!,
+      componentName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}component_name'])!,
+      standardValue: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}standard_value']),
+      serviceLimit: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}service_limit']),
+      torqueValue: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}torque_value']),
+      fastenerQty: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}fastener_qty']),
+      threadDiameterMm: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}thread_diameter_mm']),
+      unit: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}unit']),
+      remarks: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}remarks']),
+      manualSection: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}manual_section'])!,
+      pdfPage: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}pdf_page'])!,
+      sourceDocument: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}source_document'])!,
+      maintenanceItemName: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}maintenance_item_name']),
+    );
+  }
+
+  @override
+  $ServiceSpecificationsTable createAlias(String alias) {
+    return $ServiceSpecificationsTable(attachedDatabase, alias);
+  }
+}
+
+class ServiceSpecificationRow extends DataClass
+    implements Insertable<ServiceSpecificationRow> {
+  final int id;
+  final String specKey;
+
+  /// One of the 13 organized ADV160 technical categories (e.g. 'Engine',
+  /// 'Cylinder Head and Valves', 'Transmission / CVT', 'Braking System', etc.).
+  final String category;
+
+  /// STANDARD | SERVICE_LIMIT | TORQUE
+  final String specType;
+
+  /// Component or fastener name as specified in the workshop manual.
+  final String componentName;
+
+  /// Factory standard specification with metric unit (e.g. '24.2 mm', '0.75 L').
+  final String? standardValue;
+
+  /// Allowable wear/service limit with metric unit (e.g. '23.2 mm', '3.5 mm').
+  final String? serviceLimit;
+
+  /// Tightening torque value in N·m (for TORQUE rows).
+  final double? torqueValue;
+
+  /// Number of fasteners (for TORQUE rows).
+  final int? fastenerQty;
+
+  /// Thread diameter in mm (for TORQUE rows).
+  final int? threadDiameterMm;
+
+  /// Primary metric unit (mm, N·m, kPa, °C, L, cm³, Ω, V, etc.).
+  final String? unit;
+
+  /// Special installation or inspection remarks from the manual.
+  final String? remarks;
+
+  /// Official manual section reference (e.g. '1-7', '1-8', '1-11', '2-39').
+  final String manualSection;
+
+  /// 1-based page number in the Workshop Manual PDF.
+  final int pdfPage;
+
+  /// Source document citation.
+  final String sourceDocument;
+
+  /// Optional link to a `maintenance_items.name` for contextual display inside
+  /// Maintenance Item Detail screens.
+  final String? maintenanceItemName;
+  const ServiceSpecificationRow(
+      {required this.id,
+      required this.specKey,
+      required this.category,
+      required this.specType,
+      required this.componentName,
+      this.standardValue,
+      this.serviceLimit,
+      this.torqueValue,
+      this.fastenerQty,
+      this.threadDiameterMm,
+      this.unit,
+      this.remarks,
+      required this.manualSection,
+      required this.pdfPage,
+      required this.sourceDocument,
+      this.maintenanceItemName});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['spec_key'] = Variable<String>(specKey);
+    map['category'] = Variable<String>(category);
+    map['spec_type'] = Variable<String>(specType);
+    map['component_name'] = Variable<String>(componentName);
+    if (!nullToAbsent || standardValue != null) {
+      map['standard_value'] = Variable<String>(standardValue);
+    }
+    if (!nullToAbsent || serviceLimit != null) {
+      map['service_limit'] = Variable<String>(serviceLimit);
+    }
+    if (!nullToAbsent || torqueValue != null) {
+      map['torque_value'] = Variable<double>(torqueValue);
+    }
+    if (!nullToAbsent || fastenerQty != null) {
+      map['fastener_qty'] = Variable<int>(fastenerQty);
+    }
+    if (!nullToAbsent || threadDiameterMm != null) {
+      map['thread_diameter_mm'] = Variable<int>(threadDiameterMm);
+    }
+    if (!nullToAbsent || unit != null) {
+      map['unit'] = Variable<String>(unit);
+    }
+    if (!nullToAbsent || remarks != null) {
+      map['remarks'] = Variable<String>(remarks);
+    }
+    map['manual_section'] = Variable<String>(manualSection);
+    map['pdf_page'] = Variable<int>(pdfPage);
+    map['source_document'] = Variable<String>(sourceDocument);
+    if (!nullToAbsent || maintenanceItemName != null) {
+      map['maintenance_item_name'] = Variable<String>(maintenanceItemName);
+    }
+    return map;
+  }
+
+  ServiceSpecificationsCompanion toCompanion(bool nullToAbsent) {
+    return ServiceSpecificationsCompanion(
+      id: Value(id),
+      specKey: Value(specKey),
+      category: Value(category),
+      specType: Value(specType),
+      componentName: Value(componentName),
+      standardValue: standardValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(standardValue),
+      serviceLimit: serviceLimit == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serviceLimit),
+      torqueValue: torqueValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(torqueValue),
+      fastenerQty: fastenerQty == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fastenerQty),
+      threadDiameterMm: threadDiameterMm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(threadDiameterMm),
+      unit: unit == null && nullToAbsent ? const Value.absent() : Value(unit),
+      remarks: remarks == null && nullToAbsent
+          ? const Value.absent()
+          : Value(remarks),
+      manualSection: Value(manualSection),
+      pdfPage: Value(pdfPage),
+      sourceDocument: Value(sourceDocument),
+      maintenanceItemName: maintenanceItemName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(maintenanceItemName),
+    );
+  }
+
+  factory ServiceSpecificationRow.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ServiceSpecificationRow(
+      id: serializer.fromJson<int>(json['id']),
+      specKey: serializer.fromJson<String>(json['specKey']),
+      category: serializer.fromJson<String>(json['category']),
+      specType: serializer.fromJson<String>(json['specType']),
+      componentName: serializer.fromJson<String>(json['componentName']),
+      standardValue: serializer.fromJson<String?>(json['standardValue']),
+      serviceLimit: serializer.fromJson<String?>(json['serviceLimit']),
+      torqueValue: serializer.fromJson<double?>(json['torqueValue']),
+      fastenerQty: serializer.fromJson<int?>(json['fastenerQty']),
+      threadDiameterMm: serializer.fromJson<int?>(json['threadDiameterMm']),
+      unit: serializer.fromJson<String?>(json['unit']),
+      remarks: serializer.fromJson<String?>(json['remarks']),
+      manualSection: serializer.fromJson<String>(json['manualSection']),
+      pdfPage: serializer.fromJson<int>(json['pdfPage']),
+      sourceDocument: serializer.fromJson<String>(json['sourceDocument']),
+      maintenanceItemName:
+          serializer.fromJson<String?>(json['maintenanceItemName']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'specKey': serializer.toJson<String>(specKey),
+      'category': serializer.toJson<String>(category),
+      'specType': serializer.toJson<String>(specType),
+      'componentName': serializer.toJson<String>(componentName),
+      'standardValue': serializer.toJson<String?>(standardValue),
+      'serviceLimit': serializer.toJson<String?>(serviceLimit),
+      'torqueValue': serializer.toJson<double?>(torqueValue),
+      'fastenerQty': serializer.toJson<int?>(fastenerQty),
+      'threadDiameterMm': serializer.toJson<int?>(threadDiameterMm),
+      'unit': serializer.toJson<String?>(unit),
+      'remarks': serializer.toJson<String?>(remarks),
+      'manualSection': serializer.toJson<String>(manualSection),
+      'pdfPage': serializer.toJson<int>(pdfPage),
+      'sourceDocument': serializer.toJson<String>(sourceDocument),
+      'maintenanceItemName': serializer.toJson<String?>(maintenanceItemName),
+    };
+  }
+
+  ServiceSpecificationRow copyWith(
+          {int? id,
+          String? specKey,
+          String? category,
+          String? specType,
+          String? componentName,
+          Value<String?> standardValue = const Value.absent(),
+          Value<String?> serviceLimit = const Value.absent(),
+          Value<double?> torqueValue = const Value.absent(),
+          Value<int?> fastenerQty = const Value.absent(),
+          Value<int?> threadDiameterMm = const Value.absent(),
+          Value<String?> unit = const Value.absent(),
+          Value<String?> remarks = const Value.absent(),
+          String? manualSection,
+          int? pdfPage,
+          String? sourceDocument,
+          Value<String?> maintenanceItemName = const Value.absent()}) =>
+      ServiceSpecificationRow(
+        id: id ?? this.id,
+        specKey: specKey ?? this.specKey,
+        category: category ?? this.category,
+        specType: specType ?? this.specType,
+        componentName: componentName ?? this.componentName,
+        standardValue:
+            standardValue.present ? standardValue.value : this.standardValue,
+        serviceLimit:
+            serviceLimit.present ? serviceLimit.value : this.serviceLimit,
+        torqueValue: torqueValue.present ? torqueValue.value : this.torqueValue,
+        fastenerQty: fastenerQty.present ? fastenerQty.value : this.fastenerQty,
+        threadDiameterMm: threadDiameterMm.present
+            ? threadDiameterMm.value
+            : this.threadDiameterMm,
+        unit: unit.present ? unit.value : this.unit,
+        remarks: remarks.present ? remarks.value : this.remarks,
+        manualSection: manualSection ?? this.manualSection,
+        pdfPage: pdfPage ?? this.pdfPage,
+        sourceDocument: sourceDocument ?? this.sourceDocument,
+        maintenanceItemName: maintenanceItemName.present
+            ? maintenanceItemName.value
+            : this.maintenanceItemName,
+      );
+  ServiceSpecificationRow copyWithCompanion(
+      ServiceSpecificationsCompanion data) {
+    return ServiceSpecificationRow(
+      id: data.id.present ? data.id.value : this.id,
+      specKey: data.specKey.present ? data.specKey.value : this.specKey,
+      category: data.category.present ? data.category.value : this.category,
+      specType: data.specType.present ? data.specType.value : this.specType,
+      componentName: data.componentName.present
+          ? data.componentName.value
+          : this.componentName,
+      standardValue: data.standardValue.present
+          ? data.standardValue.value
+          : this.standardValue,
+      serviceLimit: data.serviceLimit.present
+          ? data.serviceLimit.value
+          : this.serviceLimit,
+      torqueValue:
+          data.torqueValue.present ? data.torqueValue.value : this.torqueValue,
+      fastenerQty:
+          data.fastenerQty.present ? data.fastenerQty.value : this.fastenerQty,
+      threadDiameterMm: data.threadDiameterMm.present
+          ? data.threadDiameterMm.value
+          : this.threadDiameterMm,
+      unit: data.unit.present ? data.unit.value : this.unit,
+      remarks: data.remarks.present ? data.remarks.value : this.remarks,
+      manualSection: data.manualSection.present
+          ? data.manualSection.value
+          : this.manualSection,
+      pdfPage: data.pdfPage.present ? data.pdfPage.value : this.pdfPage,
+      sourceDocument: data.sourceDocument.present
+          ? data.sourceDocument.value
+          : this.sourceDocument,
+      maintenanceItemName: data.maintenanceItemName.present
+          ? data.maintenanceItemName.value
+          : this.maintenanceItemName,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ServiceSpecificationRow(')
+          ..write('id: $id, ')
+          ..write('specKey: $specKey, ')
+          ..write('category: $category, ')
+          ..write('specType: $specType, ')
+          ..write('componentName: $componentName, ')
+          ..write('standardValue: $standardValue, ')
+          ..write('serviceLimit: $serviceLimit, ')
+          ..write('torqueValue: $torqueValue, ')
+          ..write('fastenerQty: $fastenerQty, ')
+          ..write('threadDiameterMm: $threadDiameterMm, ')
+          ..write('unit: $unit, ')
+          ..write('remarks: $remarks, ')
+          ..write('manualSection: $manualSection, ')
+          ..write('pdfPage: $pdfPage, ')
+          ..write('sourceDocument: $sourceDocument, ')
+          ..write('maintenanceItemName: $maintenanceItemName')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      specKey,
+      category,
+      specType,
+      componentName,
+      standardValue,
+      serviceLimit,
+      torqueValue,
+      fastenerQty,
+      threadDiameterMm,
+      unit,
+      remarks,
+      manualSection,
+      pdfPage,
+      sourceDocument,
+      maintenanceItemName);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ServiceSpecificationRow &&
+          other.id == this.id &&
+          other.specKey == this.specKey &&
+          other.category == this.category &&
+          other.specType == this.specType &&
+          other.componentName == this.componentName &&
+          other.standardValue == this.standardValue &&
+          other.serviceLimit == this.serviceLimit &&
+          other.torqueValue == this.torqueValue &&
+          other.fastenerQty == this.fastenerQty &&
+          other.threadDiameterMm == this.threadDiameterMm &&
+          other.unit == this.unit &&
+          other.remarks == this.remarks &&
+          other.manualSection == this.manualSection &&
+          other.pdfPage == this.pdfPage &&
+          other.sourceDocument == this.sourceDocument &&
+          other.maintenanceItemName == this.maintenanceItemName);
+}
+
+class ServiceSpecificationsCompanion
+    extends UpdateCompanion<ServiceSpecificationRow> {
+  final Value<int> id;
+  final Value<String> specKey;
+  final Value<String> category;
+  final Value<String> specType;
+  final Value<String> componentName;
+  final Value<String?> standardValue;
+  final Value<String?> serviceLimit;
+  final Value<double?> torqueValue;
+  final Value<int?> fastenerQty;
+  final Value<int?> threadDiameterMm;
+  final Value<String?> unit;
+  final Value<String?> remarks;
+  final Value<String> manualSection;
+  final Value<int> pdfPage;
+  final Value<String> sourceDocument;
+  final Value<String?> maintenanceItemName;
+  const ServiceSpecificationsCompanion({
+    this.id = const Value.absent(),
+    this.specKey = const Value.absent(),
+    this.category = const Value.absent(),
+    this.specType = const Value.absent(),
+    this.componentName = const Value.absent(),
+    this.standardValue = const Value.absent(),
+    this.serviceLimit = const Value.absent(),
+    this.torqueValue = const Value.absent(),
+    this.fastenerQty = const Value.absent(),
+    this.threadDiameterMm = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.remarks = const Value.absent(),
+    this.manualSection = const Value.absent(),
+    this.pdfPage = const Value.absent(),
+    this.sourceDocument = const Value.absent(),
+    this.maintenanceItemName = const Value.absent(),
+  });
+  ServiceSpecificationsCompanion.insert({
+    this.id = const Value.absent(),
+    required String specKey,
+    required String category,
+    required String specType,
+    required String componentName,
+    this.standardValue = const Value.absent(),
+    this.serviceLimit = const Value.absent(),
+    this.torqueValue = const Value.absent(),
+    this.fastenerQty = const Value.absent(),
+    this.threadDiameterMm = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.remarks = const Value.absent(),
+    required String manualSection,
+    required int pdfPage,
+    required String sourceDocument,
+    this.maintenanceItemName = const Value.absent(),
+  })  : specKey = Value(specKey),
+        category = Value(category),
+        specType = Value(specType),
+        componentName = Value(componentName),
+        manualSection = Value(manualSection),
+        pdfPage = Value(pdfPage),
+        sourceDocument = Value(sourceDocument);
+  static Insertable<ServiceSpecificationRow> custom({
+    Expression<int>? id,
+    Expression<String>? specKey,
+    Expression<String>? category,
+    Expression<String>? specType,
+    Expression<String>? componentName,
+    Expression<String>? standardValue,
+    Expression<String>? serviceLimit,
+    Expression<double>? torqueValue,
+    Expression<int>? fastenerQty,
+    Expression<int>? threadDiameterMm,
+    Expression<String>? unit,
+    Expression<String>? remarks,
+    Expression<String>? manualSection,
+    Expression<int>? pdfPage,
+    Expression<String>? sourceDocument,
+    Expression<String>? maintenanceItemName,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (specKey != null) 'spec_key': specKey,
+      if (category != null) 'category': category,
+      if (specType != null) 'spec_type': specType,
+      if (componentName != null) 'component_name': componentName,
+      if (standardValue != null) 'standard_value': standardValue,
+      if (serviceLimit != null) 'service_limit': serviceLimit,
+      if (torqueValue != null) 'torque_value': torqueValue,
+      if (fastenerQty != null) 'fastener_qty': fastenerQty,
+      if (threadDiameterMm != null) 'thread_diameter_mm': threadDiameterMm,
+      if (unit != null) 'unit': unit,
+      if (remarks != null) 'remarks': remarks,
+      if (manualSection != null) 'manual_section': manualSection,
+      if (pdfPage != null) 'pdf_page': pdfPage,
+      if (sourceDocument != null) 'source_document': sourceDocument,
+      if (maintenanceItemName != null)
+        'maintenance_item_name': maintenanceItemName,
+    });
+  }
+
+  ServiceSpecificationsCompanion copyWith(
+      {Value<int>? id,
+      Value<String>? specKey,
+      Value<String>? category,
+      Value<String>? specType,
+      Value<String>? componentName,
+      Value<String?>? standardValue,
+      Value<String?>? serviceLimit,
+      Value<double?>? torqueValue,
+      Value<int?>? fastenerQty,
+      Value<int?>? threadDiameterMm,
+      Value<String?>? unit,
+      Value<String?>? remarks,
+      Value<String>? manualSection,
+      Value<int>? pdfPage,
+      Value<String>? sourceDocument,
+      Value<String?>? maintenanceItemName}) {
+    return ServiceSpecificationsCompanion(
+      id: id ?? this.id,
+      specKey: specKey ?? this.specKey,
+      category: category ?? this.category,
+      specType: specType ?? this.specType,
+      componentName: componentName ?? this.componentName,
+      standardValue: standardValue ?? this.standardValue,
+      serviceLimit: serviceLimit ?? this.serviceLimit,
+      torqueValue: torqueValue ?? this.torqueValue,
+      fastenerQty: fastenerQty ?? this.fastenerQty,
+      threadDiameterMm: threadDiameterMm ?? this.threadDiameterMm,
+      unit: unit ?? this.unit,
+      remarks: remarks ?? this.remarks,
+      manualSection: manualSection ?? this.manualSection,
+      pdfPage: pdfPage ?? this.pdfPage,
+      sourceDocument: sourceDocument ?? this.sourceDocument,
+      maintenanceItemName: maintenanceItemName ?? this.maintenanceItemName,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (specKey.present) {
+      map['spec_key'] = Variable<String>(specKey.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (specType.present) {
+      map['spec_type'] = Variable<String>(specType.value);
+    }
+    if (componentName.present) {
+      map['component_name'] = Variable<String>(componentName.value);
+    }
+    if (standardValue.present) {
+      map['standard_value'] = Variable<String>(standardValue.value);
+    }
+    if (serviceLimit.present) {
+      map['service_limit'] = Variable<String>(serviceLimit.value);
+    }
+    if (torqueValue.present) {
+      map['torque_value'] = Variable<double>(torqueValue.value);
+    }
+    if (fastenerQty.present) {
+      map['fastener_qty'] = Variable<int>(fastenerQty.value);
+    }
+    if (threadDiameterMm.present) {
+      map['thread_diameter_mm'] = Variable<int>(threadDiameterMm.value);
+    }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
+    if (remarks.present) {
+      map['remarks'] = Variable<String>(remarks.value);
+    }
+    if (manualSection.present) {
+      map['manual_section'] = Variable<String>(manualSection.value);
+    }
+    if (pdfPage.present) {
+      map['pdf_page'] = Variable<int>(pdfPage.value);
+    }
+    if (sourceDocument.present) {
+      map['source_document'] = Variable<String>(sourceDocument.value);
+    }
+    if (maintenanceItemName.present) {
+      map['maintenance_item_name'] =
+          Variable<String>(maintenanceItemName.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ServiceSpecificationsCompanion(')
+          ..write('id: $id, ')
+          ..write('specKey: $specKey, ')
+          ..write('category: $category, ')
+          ..write('specType: $specType, ')
+          ..write('componentName: $componentName, ')
+          ..write('standardValue: $standardValue, ')
+          ..write('serviceLimit: $serviceLimit, ')
+          ..write('torqueValue: $torqueValue, ')
+          ..write('fastenerQty: $fastenerQty, ')
+          ..write('threadDiameterMm: $threadDiameterMm, ')
+          ..write('unit: $unit, ')
+          ..write('remarks: $remarks, ')
+          ..write('manualSection: $manualSection, ')
+          ..write('pdfPage: $pdfPage, ')
+          ..write('sourceDocument: $sourceDocument, ')
+          ..write('maintenanceItemName: $maintenanceItemName')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -13250,6 +14134,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $PartsCatalogImagesTable(this);
   late final $PartsCatalogCompatibilityTable partsCatalogCompatibility =
       $PartsCatalogCompatibilityTable(this);
+  late final $ServiceSpecificationsTable serviceSpecifications =
+      $ServiceSpecificationsTable(this);
   late final Index idxMaintenanceItemsCategory = Index(
       'idx_maintenance_items_category',
       'CREATE INDEX idx_maintenance_items_category ON maintenance_items (category_id)');
@@ -13296,10 +14182,18 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       'CREATE INDEX idx_parts_cat_category ON parts_catalog (category)');
   late final Index idxPartsCatAssembly = Index('idx_parts_cat_assembly',
       'CREATE INDEX idx_parts_cat_assembly ON parts_catalog (assembly_name)');
+  late final Index idxPartsCatPriority = Index('idx_parts_cat_priority',
+      'CREATE INDEX idx_parts_cat_priority ON parts_catalog (maintenance_priority)');
   late final Index idxPartsCatDiagram = Index('idx_parts_cat_diagram',
       'CREATE INDEX idx_parts_cat_diagram ON parts_catalog_images (diagram_code)');
   late final Index idxPartsCatCompatPart = Index('idx_parts_cat_compat_part',
       'CREATE INDEX idx_parts_cat_compat_part ON parts_catalog_compatibility (parts_catalog_id)');
+  late final Index idxServiceSpecsCategory = Index('idx_service_specs_category',
+      'CREATE INDEX idx_service_specs_category ON service_specifications (category)');
+  late final Index idxServiceSpecsType = Index('idx_service_specs_type',
+      'CREATE INDEX idx_service_specs_type ON service_specifications (spec_type)');
+  late final Index idxServiceSpecsItem = Index('idx_service_specs_item',
+      'CREATE INDEX idx_service_specs_item ON service_specifications (maintenance_item_name)');
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -13328,6 +14222,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         partsCatalog,
         partsCatalogImages,
         partsCatalogCompatibility,
+        serviceSpecifications,
         idxMaintenanceItemsCategory,
         idxRulesItem,
         idxRulesMotorcycle,
@@ -13349,8 +14244,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         idxPartsCatPartNo,
         idxPartsCatCategory,
         idxPartsCatAssembly,
+        idxPartsCatPriority,
         idxPartsCatDiagram,
-        idxPartsCatCompatPart
+        idxPartsCatCompatPart,
+        idxServiceSpecsCategory,
+        idxServiceSpecsType,
+        idxServiceSpecsItem
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
@@ -23770,6 +24669,7 @@ typedef $$PartsCatalogTableCreateCompanionBuilder = PartsCatalogCompanion
   Value<String?> remarks,
   Value<int?> maintenanceItemId,
   Value<String?> imageAssetPath,
+  Value<String> maintenancePriority,
   required String createdAt,
 });
 typedef $$PartsCatalogTableUpdateCompanionBuilder = PartsCatalogCompanion
@@ -23787,6 +24687,7 @@ typedef $$PartsCatalogTableUpdateCompanionBuilder = PartsCatalogCompanion
   Value<String?> remarks,
   Value<int?> maintenanceItemId,
   Value<String?> imageAssetPath,
+  Value<String> maintenancePriority,
   Value<String> createdAt,
 });
 
@@ -23876,6 +24777,10 @@ class $$PartsCatalogTableFilterComposer
 
   ColumnFilters<String> get imageAssetPath => $composableBuilder(
       column: $table.imageAssetPath,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get maintenancePriority => $composableBuilder(
+      column: $table.maintenancePriority,
       builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get createdAt => $composableBuilder(
@@ -23978,6 +24883,10 @@ class $$PartsCatalogTableOrderingComposer
       column: $table.imageAssetPath,
       builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get maintenancePriority => $composableBuilder(
+      column: $table.maintenancePriority,
+      builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<String> get createdAt => $composableBuilder(
       column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 
@@ -24046,6 +24955,9 @@ class $$PartsCatalogTableAnnotationComposer
 
   GeneratedColumn<String> get imageAssetPath => $composableBuilder(
       column: $table.imageAssetPath, builder: (column) => column);
+
+  GeneratedColumn<String> get maintenancePriority => $composableBuilder(
+      column: $table.maintenancePriority, builder: (column) => column);
 
   GeneratedColumn<String> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -24132,6 +25044,7 @@ class $$PartsCatalogTableTableManager extends RootTableManager<
             Value<String?> remarks = const Value.absent(),
             Value<int?> maintenanceItemId = const Value.absent(),
             Value<String?> imageAssetPath = const Value.absent(),
+            Value<String> maintenancePriority = const Value.absent(),
             Value<String> createdAt = const Value.absent(),
           }) =>
               PartsCatalogCompanion(
@@ -24148,6 +25061,7 @@ class $$PartsCatalogTableTableManager extends RootTableManager<
             remarks: remarks,
             maintenanceItemId: maintenanceItemId,
             imageAssetPath: imageAssetPath,
+            maintenancePriority: maintenancePriority,
             createdAt: createdAt,
           ),
           createCompanionCallback: ({
@@ -24164,6 +25078,7 @@ class $$PartsCatalogTableTableManager extends RootTableManager<
             Value<String?> remarks = const Value.absent(),
             Value<int?> maintenanceItemId = const Value.absent(),
             Value<String?> imageAssetPath = const Value.absent(),
+            Value<String> maintenancePriority = const Value.absent(),
             required String createdAt,
           }) =>
               PartsCatalogCompanion.insert(
@@ -24180,6 +25095,7 @@ class $$PartsCatalogTableTableManager extends RootTableManager<
             remarks: remarks,
             maintenanceItemId: maintenanceItemId,
             imageAssetPath: imageAssetPath,
+            maintenancePriority: maintenancePriority,
             createdAt: createdAt,
           ),
           withReferenceMapper: (p0) => p0
@@ -24773,6 +25689,355 @@ typedef $$PartsCatalogCompatibilityTableProcessedTableManager
         ),
         PartsCatalogCompatibilityRow,
         PrefetchHooks Function({bool partsCatalogId})>;
+typedef $$ServiceSpecificationsTableCreateCompanionBuilder
+    = ServiceSpecificationsCompanion Function({
+  Value<int> id,
+  required String specKey,
+  required String category,
+  required String specType,
+  required String componentName,
+  Value<String?> standardValue,
+  Value<String?> serviceLimit,
+  Value<double?> torqueValue,
+  Value<int?> fastenerQty,
+  Value<int?> threadDiameterMm,
+  Value<String?> unit,
+  Value<String?> remarks,
+  required String manualSection,
+  required int pdfPage,
+  required String sourceDocument,
+  Value<String?> maintenanceItemName,
+});
+typedef $$ServiceSpecificationsTableUpdateCompanionBuilder
+    = ServiceSpecificationsCompanion Function({
+  Value<int> id,
+  Value<String> specKey,
+  Value<String> category,
+  Value<String> specType,
+  Value<String> componentName,
+  Value<String?> standardValue,
+  Value<String?> serviceLimit,
+  Value<double?> torqueValue,
+  Value<int?> fastenerQty,
+  Value<int?> threadDiameterMm,
+  Value<String?> unit,
+  Value<String?> remarks,
+  Value<String> manualSection,
+  Value<int> pdfPage,
+  Value<String> sourceDocument,
+  Value<String?> maintenanceItemName,
+});
+
+class $$ServiceSpecificationsTableFilterComposer
+    extends Composer<_$AppDatabase, $ServiceSpecificationsTable> {
+  $$ServiceSpecificationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get specKey => $composableBuilder(
+      column: $table.specKey, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get category => $composableBuilder(
+      column: $table.category, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get specType => $composableBuilder(
+      column: $table.specType, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get componentName => $composableBuilder(
+      column: $table.componentName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get standardValue => $composableBuilder(
+      column: $table.standardValue, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get serviceLimit => $composableBuilder(
+      column: $table.serviceLimit, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get torqueValue => $composableBuilder(
+      column: $table.torqueValue, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get fastenerQty => $composableBuilder(
+      column: $table.fastenerQty, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get threadDiameterMm => $composableBuilder(
+      column: $table.threadDiameterMm,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get unit => $composableBuilder(
+      column: $table.unit, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get remarks => $composableBuilder(
+      column: $table.remarks, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get manualSection => $composableBuilder(
+      column: $table.manualSection, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get pdfPage => $composableBuilder(
+      column: $table.pdfPage, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get sourceDocument => $composableBuilder(
+      column: $table.sourceDocument,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get maintenanceItemName => $composableBuilder(
+      column: $table.maintenanceItemName,
+      builder: (column) => ColumnFilters(column));
+}
+
+class $$ServiceSpecificationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ServiceSpecificationsTable> {
+  $$ServiceSpecificationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get specKey => $composableBuilder(
+      column: $table.specKey, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get category => $composableBuilder(
+      column: $table.category, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get specType => $composableBuilder(
+      column: $table.specType, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get componentName => $composableBuilder(
+      column: $table.componentName,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get standardValue => $composableBuilder(
+      column: $table.standardValue,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get serviceLimit => $composableBuilder(
+      column: $table.serviceLimit,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get torqueValue => $composableBuilder(
+      column: $table.torqueValue, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get fastenerQty => $composableBuilder(
+      column: $table.fastenerQty, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get threadDiameterMm => $composableBuilder(
+      column: $table.threadDiameterMm,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get unit => $composableBuilder(
+      column: $table.unit, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get remarks => $composableBuilder(
+      column: $table.remarks, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get manualSection => $composableBuilder(
+      column: $table.manualSection,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get pdfPage => $composableBuilder(
+      column: $table.pdfPage, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get sourceDocument => $composableBuilder(
+      column: $table.sourceDocument,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get maintenanceItemName => $composableBuilder(
+      column: $table.maintenanceItemName,
+      builder: (column) => ColumnOrderings(column));
+}
+
+class $$ServiceSpecificationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ServiceSpecificationsTable> {
+  $$ServiceSpecificationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get specKey =>
+      $composableBuilder(column: $table.specKey, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get specType =>
+      $composableBuilder(column: $table.specType, builder: (column) => column);
+
+  GeneratedColumn<String> get componentName => $composableBuilder(
+      column: $table.componentName, builder: (column) => column);
+
+  GeneratedColumn<String> get standardValue => $composableBuilder(
+      column: $table.standardValue, builder: (column) => column);
+
+  GeneratedColumn<String> get serviceLimit => $composableBuilder(
+      column: $table.serviceLimit, builder: (column) => column);
+
+  GeneratedColumn<double> get torqueValue => $composableBuilder(
+      column: $table.torqueValue, builder: (column) => column);
+
+  GeneratedColumn<int> get fastenerQty => $composableBuilder(
+      column: $table.fastenerQty, builder: (column) => column);
+
+  GeneratedColumn<int> get threadDiameterMm => $composableBuilder(
+      column: $table.threadDiameterMm, builder: (column) => column);
+
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
+  GeneratedColumn<String> get remarks =>
+      $composableBuilder(column: $table.remarks, builder: (column) => column);
+
+  GeneratedColumn<String> get manualSection => $composableBuilder(
+      column: $table.manualSection, builder: (column) => column);
+
+  GeneratedColumn<int> get pdfPage =>
+      $composableBuilder(column: $table.pdfPage, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceDocument => $composableBuilder(
+      column: $table.sourceDocument, builder: (column) => column);
+
+  GeneratedColumn<String> get maintenanceItemName => $composableBuilder(
+      column: $table.maintenanceItemName, builder: (column) => column);
+}
+
+class $$ServiceSpecificationsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $ServiceSpecificationsTable,
+    ServiceSpecificationRow,
+    $$ServiceSpecificationsTableFilterComposer,
+    $$ServiceSpecificationsTableOrderingComposer,
+    $$ServiceSpecificationsTableAnnotationComposer,
+    $$ServiceSpecificationsTableCreateCompanionBuilder,
+    $$ServiceSpecificationsTableUpdateCompanionBuilder,
+    (
+      ServiceSpecificationRow,
+      BaseReferences<_$AppDatabase, $ServiceSpecificationsTable,
+          ServiceSpecificationRow>
+    ),
+    ServiceSpecificationRow,
+    PrefetchHooks Function()> {
+  $$ServiceSpecificationsTableTableManager(
+      _$AppDatabase db, $ServiceSpecificationsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ServiceSpecificationsTableFilterComposer(
+                  $db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ServiceSpecificationsTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ServiceSpecificationsTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> specKey = const Value.absent(),
+            Value<String> category = const Value.absent(),
+            Value<String> specType = const Value.absent(),
+            Value<String> componentName = const Value.absent(),
+            Value<String?> standardValue = const Value.absent(),
+            Value<String?> serviceLimit = const Value.absent(),
+            Value<double?> torqueValue = const Value.absent(),
+            Value<int?> fastenerQty = const Value.absent(),
+            Value<int?> threadDiameterMm = const Value.absent(),
+            Value<String?> unit = const Value.absent(),
+            Value<String?> remarks = const Value.absent(),
+            Value<String> manualSection = const Value.absent(),
+            Value<int> pdfPage = const Value.absent(),
+            Value<String> sourceDocument = const Value.absent(),
+            Value<String?> maintenanceItemName = const Value.absent(),
+          }) =>
+              ServiceSpecificationsCompanion(
+            id: id,
+            specKey: specKey,
+            category: category,
+            specType: specType,
+            componentName: componentName,
+            standardValue: standardValue,
+            serviceLimit: serviceLimit,
+            torqueValue: torqueValue,
+            fastenerQty: fastenerQty,
+            threadDiameterMm: threadDiameterMm,
+            unit: unit,
+            remarks: remarks,
+            manualSection: manualSection,
+            pdfPage: pdfPage,
+            sourceDocument: sourceDocument,
+            maintenanceItemName: maintenanceItemName,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String specKey,
+            required String category,
+            required String specType,
+            required String componentName,
+            Value<String?> standardValue = const Value.absent(),
+            Value<String?> serviceLimit = const Value.absent(),
+            Value<double?> torqueValue = const Value.absent(),
+            Value<int?> fastenerQty = const Value.absent(),
+            Value<int?> threadDiameterMm = const Value.absent(),
+            Value<String?> unit = const Value.absent(),
+            Value<String?> remarks = const Value.absent(),
+            required String manualSection,
+            required int pdfPage,
+            required String sourceDocument,
+            Value<String?> maintenanceItemName = const Value.absent(),
+          }) =>
+              ServiceSpecificationsCompanion.insert(
+            id: id,
+            specKey: specKey,
+            category: category,
+            specType: specType,
+            componentName: componentName,
+            standardValue: standardValue,
+            serviceLimit: serviceLimit,
+            torqueValue: torqueValue,
+            fastenerQty: fastenerQty,
+            threadDiameterMm: threadDiameterMm,
+            unit: unit,
+            remarks: remarks,
+            manualSection: manualSection,
+            pdfPage: pdfPage,
+            sourceDocument: sourceDocument,
+            maintenanceItemName: maintenanceItemName,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$ServiceSpecificationsTableProcessedTableManager
+    = ProcessedTableManager<
+        _$AppDatabase,
+        $ServiceSpecificationsTable,
+        ServiceSpecificationRow,
+        $$ServiceSpecificationsTableFilterComposer,
+        $$ServiceSpecificationsTableOrderingComposer,
+        $$ServiceSpecificationsTableAnnotationComposer,
+        $$ServiceSpecificationsTableCreateCompanionBuilder,
+        $$ServiceSpecificationsTableUpdateCompanionBuilder,
+        (
+          ServiceSpecificationRow,
+          BaseReferences<_$AppDatabase, $ServiceSpecificationsTable,
+              ServiceSpecificationRow>
+        ),
+        ServiceSpecificationRow,
+        PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -24825,4 +26090,6 @@ class $AppDatabaseManager {
   $$PartsCatalogCompatibilityTableTableManager get partsCatalogCompatibility =>
       $$PartsCatalogCompatibilityTableTableManager(
           _db, _db.partsCatalogCompatibility);
+  $$ServiceSpecificationsTableTableManager get serviceSpecifications =>
+      $$ServiceSpecificationsTableTableManager(_db, _db.serviceSpecifications);
 }

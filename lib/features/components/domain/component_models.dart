@@ -236,20 +236,69 @@ class ComponentSpecDefinition {
 
   static const String notAvailableText = 'Not available in verified manual';
 
-  /// Catalog of investigated 2023 Honda ADV160 measurable component specs.
+  /// Catalog of investigated 2023 Honda ADV160 measurable component specs,
+  /// verified against the Honda ADV160 Special Service Manual (Sections 1-7
+  /// through 1-10) and Owner's Manual (32K0WA100).
   static const List<ComponentSpecDefinition> catalog = [
     ComponentSpecDefinition(
       specKey: 'drive_belt_width',
-      componentName: 'Drive Belt (Width / Thickness)',
+      componentName: 'Drive Belt Width',
       itemNames: ['Drive Belt', 'CVT Drive Belt'],
       measurementType: MeasurementType.thicknessMm,
       unit: 'mm',
-      isHondaVerified: false,
+      hondaStandard: 24.2,
+      hondaServiceLimit: 23.2,
+      isHondaVerified: true,
+      sourceDocument:
+          'Honda ADV160 Special Service Manual, Section 1-8 (PDF p. 7)',
       sourceNote:
-          'Not available in verified manual (Owner\'s Manual 32K0WA100 p. 89 '
-          'specifies Inspection at 12,000 km & 36,000 km and Replacement every '
-          '24,000 km; numeric belt width limit requires Honda Service Manual '
-          'or a user-defined limit).',
+          'Standard width: 24.2 mm | Service limit: 23.2 mm (Workshop Manual '
+          'Section 1-8, PDF p. 7). Replace at or below 23.2 mm.',
+    ),
+    ComponentSpecDefinition(
+      specKey: 'weight_roller_od',
+      componentName: 'CVT Weight Roller O.D.',
+      itemNames: ['Drive Belt', 'CVT Drive Belt'],
+      measurementType: MeasurementType.generalMeasurement,
+      unit: 'mm',
+      hondaStandardMin: 19.92,
+      hondaStandardMax: 20.08,
+      hondaServiceLimit: 19.40,
+      isHondaVerified: true,
+      sourceDocument:
+          'Honda ADV160 Special Service Manual, Section 1-8 (PDF p. 7)',
+      sourceNote:
+          'Standard O.D.: 19.92 – 20.08 mm | Service limit: 19.40 mm (Workshop '
+          'Manual Section 1-8, PDF p. 7).',
+    ),
+    ComponentSpecDefinition(
+      specKey: 'clutch_shoe_lining',
+      componentName: 'Clutch Shoe Lining Thickness',
+      itemNames: ['Clutch Shoes Wear'],
+      measurementType: MeasurementType.thicknessMm,
+      unit: 'mm',
+      hondaServiceLimit: 2.0,
+      isHondaVerified: true,
+      sourceDocument:
+          'Honda ADV160 Special Service Manual, Section 1-8 (PDF p. 7)',
+      sourceNote:
+          'Service limit: 2.0 mm (Workshop Manual Section 1-8, PDF p. 7). '
+          'Replace clutch shoes if worn to 2.0 mm or less.',
+    ),
+    ComponentSpecDefinition(
+      specKey: 'driven_face_spring_length',
+      componentName: 'Driven Face Spring Free Length',
+      itemNames: ['Clutch Shoes Wear'],
+      measurementType: MeasurementType.generalMeasurement,
+      unit: 'mm',
+      hondaStandard: 138.4,
+      hondaServiceLimit: 135.6,
+      isHondaVerified: true,
+      sourceDocument:
+          'Honda ADV160 Special Service Manual, Section 1-8 (PDF p. 7)',
+      sourceNote:
+          'Standard free length: 138.4 mm | Service limit: 135.6 mm (Workshop '
+          'Manual Section 1-8, PDF p. 7).',
     ),
     ComponentSpecDefinition(
       specKey: 'front_brake_pad',
@@ -260,9 +309,9 @@ class ComponentSpecDefinition {
       unit: 'mm',
       isHondaVerified: false,
       sourceNote:
-          'Not available in verified manual (Owner\'s Manual 32K0WA100 p. 108 '
-          'specifies replacing pads when worn to the visual wear indicator '
-          'groove; numeric mm limit can be set as a user-defined limit).',
+          'Not specified in manual (Owner\'s Manual 32K0WA100 p. 108 and '
+          'Workshop Manual specify replacing pads when worn to the visual wear '
+          'indicator groove; numeric mm limit can be set as a user-defined limit).',
     ),
     ComponentSpecDefinition(
       specKey: 'rear_brake_pad',
@@ -273,9 +322,9 @@ class ComponentSpecDefinition {
       unit: 'mm',
       isHondaVerified: false,
       sourceNote:
-          'Not available in verified manual (Owner\'s Manual 32K0WA100 p. 108 '
-          'specifies replacing pads when worn to the visual wear indicator '
-          'groove; numeric mm limit can be set as a user-defined limit).',
+          'Not specified in manual (Owner\'s Manual 32K0WA100 p. 108 and '
+          'Workshop Manual specify replacing pads when worn to the visual wear '
+          'indicator groove; numeric mm limit can be set as a user-defined limit).',
     ),
     ComponentSpecDefinition(
       specKey: 'front_brake_disc',
@@ -284,10 +333,15 @@ class ComponentSpecDefinition {
       measurementType: MeasurementType.discThicknessMm,
       position: 'FRONT',
       unit: 'mm',
-      isHondaVerified: false,
-      sourceNote: 'Not available in verified manual (Owner\'s Manual 32K0WA100 '
-          'pp. 107–108 does not list numeric rotor thickness; check MIN. TH. '
-          'stamped on the front disc or enter a user-defined limit).',
+      hondaStandardMin: 3.8,
+      hondaStandardMax: 4.2,
+      hondaServiceLimit: 3.5,
+      isHondaVerified: true,
+      sourceDocument:
+          'Honda ADV160 Special Service Manual, Section 1-9 (PDF p. 8)',
+      sourceNote:
+          'Standard thickness: 3.8 – 4.2 mm | Service limit: 3.5 mm | Max '
+          'warpage: 0.30 mm (Workshop Manual Section 1-9, PDF p. 8).',
     ),
     ComponentSpecDefinition(
       specKey: 'rear_brake_disc',
@@ -296,10 +350,96 @@ class ComponentSpecDefinition {
       measurementType: MeasurementType.discThicknessMm,
       position: 'REAR',
       unit: 'mm',
-      isHondaVerified: false,
-      sourceNote: 'Not available in verified manual (Owner\'s Manual 32K0WA100 '
-          'pp. 107–108 does not list numeric rotor thickness; check MIN. TH. '
-          'stamped on the rear disc or enter a user-defined limit).',
+      hondaStandardMin: 4.8,
+      hondaStandardMax: 5.2,
+      hondaServiceLimit: 4.0,
+      isHondaVerified: true,
+      sourceDocument:
+          'Honda ADV160 Special Service Manual, Section 1-9 (PDF p. 8)',
+      sourceNote:
+          'Standard thickness: 4.8 – 5.2 mm | Service limit: 4.0 mm | Max '
+          'warpage: 0.30 mm (Workshop Manual Section 1-9, PDF p. 8).',
+    ),
+    ComponentSpecDefinition(
+      specKey: 'valve_clearance_in',
+      componentName: 'Intake Valve Clearance (Cold)',
+      itemNames: ['Valve Clearance'],
+      measurementType: MeasurementType.clearanceMm,
+      position: 'FRONT',
+      unit: 'mm',
+      hondaStandardMin: 0.08,
+      hondaStandardMax: 0.12,
+      hondaServiceLimit: 0.12,
+      isHondaVerified: true,
+      sourceDocument:
+          'Honda ADV160 Special Service Manual, Section 1-7 (PDF p. 6)',
+      sourceNote:
+          'Standard Intake clearance (cold): 0.10 ± 0.02 mm (0.08 – 0.12 mm) '
+          '(Workshop Manual Section 1-7, PDF p. 6).',
+    ),
+    ComponentSpecDefinition(
+      specKey: 'valve_clearance_ex',
+      componentName: 'Exhaust Valve Clearance (Cold)',
+      itemNames: ['Valve Clearance'],
+      measurementType: MeasurementType.clearanceMm,
+      position: 'REAR',
+      unit: 'mm',
+      hondaStandardMin: 0.22,
+      hondaStandardMax: 0.26,
+      hondaServiceLimit: 0.26,
+      isHondaVerified: true,
+      sourceDocument:
+          'Honda ADV160 Special Service Manual, Section 1-7 (PDF p. 6)',
+      sourceNote:
+          'Standard Exhaust clearance (cold): 0.24 ± 0.02 mm (0.22 – 0.26 mm) '
+          '(Workshop Manual Section 1-7, PDF p. 6).',
+    ),
+    ComponentSpecDefinition(
+      specKey: 'spark_plug_gap',
+      componentName: 'Spark Plug Gap (NGK LMAR8L-9)',
+      itemNames: ['Spark Plug'],
+      measurementType: MeasurementType.clearanceMm,
+      unit: 'mm',
+      hondaStandardMin: 0.8,
+      hondaStandardMax: 0.9,
+      hondaServiceLimit: 0.9,
+      isHondaVerified: true,
+      sourceDocument:
+          'Honda ADV160 Special Service Manual, Section 1-10 (PDF p. 9)',
+      sourceNote:
+          'Specified plug: NGK LMAR8L-9 | Standard gap: 0.8 – 0.9 mm | Torque: '
+          '16 N·m (Workshop Manual Sections 1-10 & 1-14).',
+    ),
+    ComponentSpecDefinition(
+      specKey: 'battery_voltage',
+      componentName: 'Battery Voltage (20°C, Engine Off)',
+      itemNames: ['Battery'],
+      measurementType: MeasurementType.voltageV,
+      unit: 'V',
+      hondaStandard: 12.8,
+      hondaServiceLimit: 12.4,
+      isHondaVerified: true,
+      sourceDocument:
+          'Honda ADV160 Special Service Manual, Section 1-10 (PDF p. 9)',
+      sourceNote:
+          'YTZ6V / GTZ6V (12V 5Ah): Fully charged >= 12.8 V | Needs charging '
+          'below 12.4 V (Workshop Manual Section 1-10, PDF p. 9).',
+    ),
+    ComponentSpecDefinition(
+      specKey: 'fork_spring_free_length',
+      componentName: 'Front Fork Spring Free Length',
+      itemNames: ['Suspension'],
+      measurementType: MeasurementType.generalMeasurement,
+      position: 'FRONT',
+      unit: 'mm',
+      hondaStandard: 292.1,
+      hondaServiceLimit: 286.3,
+      isHondaVerified: true,
+      sourceDocument:
+          'Honda ADV160 Special Service Manual, Section 1-9 (PDF p. 8)',
+      sourceNote:
+          'Standard free length: 292.1 mm | Service limit: 286.3 mm | Fork '
+          'oil: 10W, 125 ± 2.5 cm³, level 69 mm (Workshop Manual Section 1-9).',
     ),
     ComponentSpecDefinition(
       specKey: 'front_tire_tread',
@@ -341,9 +481,10 @@ class ComponentSpecDefinition {
       hondaStandardMax: 6.0,
       hondaServiceLimit: 6.0,
       isHondaVerified: true,
-      sourceDocument: 'Honda ADV160 2023 Owner\'s Manual (32K0WA100), p. 110',
+      sourceDocument:
+          'Honda ADV160 Special Service Manual Section 1-7 & Owner\'s Manual p. 110',
       sourceNote: 'Honda-specified standard freeplay at throttle grip flange: '
-          '2.0 – 6.0 mm (Owner\'s Manual 32K0WA100, p. 110).',
+          '2.0 – 6.0 mm (Workshop Manual Section 1-7 & Owner\'s Manual p. 110).',
     ),
   ];
 
@@ -462,18 +603,27 @@ class EvaluatedComponentSpec {
     var isHondaLimit = false;
     var isUserDefinedLimit = false;
 
+    final isWearLimitWithStdRange = definition.hondaServiceLimit != null &&
+        definition.hondaStandardMin != null &&
+        definition.hondaServiceLimit! < definition.hondaStandardMin!;
+
     if (customLim != null) {
       effectiveLimit = customLim;
       isUserDefinedLimit = true;
       serviceLimitDisplay =
           '${customLim.toStringAsFixed(2)} $unit (User-defined)';
+    } else if (isWearLimitWithStdRange) {
+      effectiveLimit = definition.hondaServiceLimit;
+      isHondaLimit = true;
+      serviceLimitDisplay =
+          '${definition.hondaServiceLimit!.toStringAsFixed(2)} $unit (Honda-specified)';
     } else if (definition.hondaStandardMin != null &&
         definition.hondaStandardMax != null) {
       effectiveLimit = definition.hondaServiceLimit;
       isHondaLimit = true;
       serviceLimitDisplay =
-          '${definition.hondaStandardMin!.toStringAsFixed(1)} – '
-          '${definition.hondaStandardMax!.toStringAsFixed(1)} $unit (Honda-specified)';
+          '${definition.hondaStandardMin!.toStringAsFixed(2)} – '
+          '${definition.hondaStandardMax!.toStringAsFixed(2)} $unit (Honda-specified)';
     } else if (definition.hondaServiceLimit != null) {
       effectiveLimit = definition.hondaServiceLimit;
       isHondaLimit = true;
@@ -503,13 +653,15 @@ class EvaluatedComponentSpec {
       if (latest.hasDamage) {
         status = ComponentSpecStatus.replace;
       } else if (customLim == null &&
+          !isWearLimitWithStdRange &&
           definition.hondaStandardMin != null &&
           definition.hondaStandardMax != null) {
         final min = definition.hondaStandardMin!;
         final max = definition.hondaStandardMax!;
+        final rangeMargin = ((max - min) * 0.15).clamp(0.01, 0.5);
         if (actual < min || actual > max) {
           status = ComponentSpecStatus.replace;
-        } else if (actual <= min + 0.5 || actual >= max - 0.5) {
+        } else if (actual <= min + rangeMargin || actual >= max - rangeMargin) {
           status = ComponentSpecStatus.monitor;
         } else {
           status = ComponentSpecStatus.good;
@@ -517,10 +669,13 @@ class EvaluatedComponentSpec {
       } else if (effectiveLimit != null) {
         if (actual <= effectiveLimit) {
           status = ComponentSpecStatus.replace;
+        } else if (isWearLimitWithStdRange &&
+            actual < definition.hondaStandardMin!) {
+          status = ComponentSpecStatus.monitor;
         } else {
-          final margin = (effectiveStandard != null &&
-                  effectiveStandard > effectiveLimit)
-              ? ((effectiveStandard - effectiveLimit) * 0.25).clamp(0.3, 2.0)
+          final refStd = effectiveStandard ?? definition.hondaStandardMin;
+          final margin = (refStd != null && refStd > effectiveLimit)
+              ? ((refStd - effectiveLimit) * 0.25).clamp(0.1, 2.0)
               : 0.5;
           if (actual <= effectiveLimit + margin) {
             status = ComponentSpecStatus.monitor;

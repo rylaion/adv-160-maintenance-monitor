@@ -8,11 +8,13 @@ import '../../../shared/providers/providers.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../../components/domain/component_models.dart';
 import '../../components/presentation/components_view_model.dart';
+import '../data/service_specs_repository.dart';
 import '../domain/maintenance_models.dart';
 import '../domain/maintenance_overview.dart';
 import '../domain/maintenance_snapshot.dart';
 import 'maintenance_history_screen.dart';
 import 'maintenance_view_model.dart';
+import 'service_specs_screen.dart';
 import 'status_text.dart';
 
 /// Detailed screen for a single maintenance item (reachable from Dashboard
@@ -98,6 +100,8 @@ class _DetailContent extends ConsumerWidget {
             const [];
     final userSpecs =
         ref.watch(userComponentSpecsProvider).valueOrNull ?? const {};
+    final workshopSpecs =
+        ref.watch(itemServiceSpecsProvider(item.name)).valueOrNull ?? const [];
     final historyAsync = ref.watch(itemHistoryProvider(item.id));
 
     final specDefs = ComponentSpecDefinition.specsForItem(
@@ -292,6 +296,38 @@ class _DetailContent extends ConsumerWidget {
               motorcycleId: bikeId,
               currentKm: currentKm,
             ),
+
+          if (workshopSpecs.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Workshop Manual Specs & Torques',
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const ServiceSpecsScreen(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.menu_book_outlined, size: 18),
+                  label: const Text('All Specs'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            for (final ws in workshopSpecs)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: ServiceSpecTile(spec: ws),
+              ),
+          ],
 
           const SizedBox(height: 16),
 

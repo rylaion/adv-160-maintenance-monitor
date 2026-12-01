@@ -17,7 +17,9 @@ import 'tables/rule_tables.dart';
 import 'tables/trip_tables.dart';
 import 'tables/cvt_tables.dart';
 import 'tables/parts_catalog_tables.dart';
+import 'tables/service_spec_tables.dart';
 import 'seed/honda_parts_seed.dart';
+import 'seed/honda_service_specs_seed.dart';
 
 part 'app_database.g.dart';
 
@@ -46,6 +48,7 @@ part 'app_database.g.dart';
   PartsCatalog,
   PartsCatalogImages,
   PartsCatalogCompatibility,
+  ServiceSpecifications,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
@@ -66,6 +69,7 @@ class AppDatabase extends _$AppDatabase {
           await InitialSeed(this).run();
           await HondaScheduleSeed(this).run();
           await HondaPartsSeed(this).run();
+          await HondaServiceSpecsSeed(this).run();
         },
         onUpgrade: (m, from, to) => runMigrations(this, m, from, to),
         beforeOpen: (details) async {
@@ -73,6 +77,7 @@ class AppDatabase extends _$AppDatabase {
           // deletion of rows that have dependents.
           await customStatement('PRAGMA foreign_keys = ON');
           await HondaPartsSeed(this).ensureDiagramsSeeded();
+          await HondaServiceSpecsSeed(this).run();
         },
       );
 }

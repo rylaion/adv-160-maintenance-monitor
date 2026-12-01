@@ -6,6 +6,7 @@ import 'motorcycle_tables.dart';
 @TableIndex(name: 'idx_parts_cat_part_no', columns: {#partNumber})
 @TableIndex(name: 'idx_parts_cat_category', columns: {#category})
 @TableIndex(name: 'idx_parts_cat_assembly', columns: {#assemblyName})
+@TableIndex(name: 'idx_parts_cat_priority', columns: {#maintenancePriority})
 class PartsCatalog extends Table {
   @override
   String get tableName => 'parts_catalog';
@@ -24,6 +25,8 @@ class PartsCatalog extends Table {
   IntColumn get maintenanceItemId =>
       integer().nullable().references(MaintenanceItems, #id)();
   TextColumn get imageAssetPath => text().nullable()();
+  TextColumn get maintenancePriority =>
+      text().withDefault(const Constant('Repair'))();
   TextColumn get createdAt => text()();
 }
 

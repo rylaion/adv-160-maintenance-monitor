@@ -315,15 +315,12 @@ void main() {
     });
 
     test(
-        'Missing specifications (Drive belt, Brake pads, Brake discs) are '
+        'Missing specifications (Brake pad numeric mm limits) are '
         'marked "Not available in verified manual" and NEVER treated as zero',
         () {
       for (final key in [
-        'drive_belt_width',
         'front_brake_pad',
         'rear_brake_pad',
-        'front_brake_disc',
-        'rear_brake_disc',
       ]) {
         final def =
             ComponentSpecDefinition.catalog.firstWhere((c) => c.specKey == key);

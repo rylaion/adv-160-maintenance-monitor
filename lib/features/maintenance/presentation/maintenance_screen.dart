@@ -10,6 +10,7 @@ import '../../../shared/widgets/status_chip.dart';
 import '../domain/maintenance_overview.dart';
 import 'maintenance_item_detail_screen.dart';
 import 'maintenance_view_model.dart';
+import 'service_specs_screen.dart';
 import 'status_text.dart';
 
 /// Maintenance Tracker & Odometer-Based Inspection Guide screen:
@@ -54,6 +55,18 @@ class MaintenanceScreen extends ConsumerWidget {
                   );
                 },
               ),
+            IconButton(
+              tooltip: 'Workshop Manual Specs & Torques',
+              icon: const Icon(Icons.menu_book_outlined),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const ServiceSpecsScreen(),
+                  ),
+                );
+              },
+            ),
             IconButton(
               tooltip: 'Parts management',
               icon: const Icon(Icons.inventory_2_outlined),

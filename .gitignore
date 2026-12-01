@@ -78,3 +78,5 @@ ios/Flutter/.last_build_id
 # OS files
 .DS_Store
 Thumbs.db
+.docs
+.assets/pdf
